@@ -277,7 +277,7 @@ void TSGameObject::RemoveFromWorld(bool deldb)
 #else
     ObjectGuid ownerGuid = go->GetOwnerGuid();
 #endif
-    if (ownerGuid)
+    if (!ownerGuid.IsEmpty())
     {
         Unit* owner = eObjectAccessor()GetUnit(*go, ownerGuid);
 

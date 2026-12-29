@@ -1,25 +1,25 @@
-# Add directories, files, and symbolic links which should not be stored within
-# the repository here.
 
-# Helper files requiring special attention
-!.gitignore
-!.gitattributes
-
-# Project files
-/.cache/
-/.idea/
-/.vscode/
-
-# OS specific temporary files
+build*/
+.directory
+.mailmap
+*.orig
+*.rej
+*~
+.hg/
+*.kdev*
 .DS_Store
-Thumbs.db
-
-# NodeJS
-/node_modules/
-/package-lock.json
-
-# Configuration files
-/build.conf
-
-# Logs
-/log.txt
+CMakeLists.txt.user
+*.bak
+*.patch
+*.diff
+*.REMOTE.*
+*.BACKUP.*
+*.BASE.*
+*.LOCAL.*
+nbproject/*
+.idea/*
+.browse.VC*
+.vscode
+cmake-build-*/
+.vs
+*.user

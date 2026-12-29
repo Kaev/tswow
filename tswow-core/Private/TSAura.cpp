@@ -60,7 +60,7 @@ TSNumber<uint32> TSAuraEffect::GetEffectIndex()
 
 TSNumber<uint32> TSAuraEffect::GetAmplitude()
 {
-    return aura->GetAmplitude();
+    return aura->GetPeriod();
 }
 
 TSNumber<int32> TSAuraEffect::GetMiscValueB()
@@ -400,7 +400,7 @@ TSUnit TSProcEventInfo::GetActionTarget()
 
 TSUnit TSProcEventInfo::GetProcTarget()
 {
-    return m_info->GetProcTarget();
+    return m_info->GetActionTarget();
 }
 
 TSNumber<uint32> TSProcEventInfo::GetTypeMask()

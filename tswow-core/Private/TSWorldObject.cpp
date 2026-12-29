@@ -973,14 +973,14 @@ bool TSCollisionEntry::Tick(TSWorldObject value, bool force)
         {
 
         }
-        else if(!hitmap.contains(unit->GetGUID().asGUID()))
+        else if(!hitmap.contains(unit->GetGUID().asGUID().GetRawValue()))
         {
-            hitmap.set(unit->GetGUID().asGUID(), 1);
+            hitmap.set(unit->GetGUID().asGUID().GetRawValue(), 1);
         }
         else
         {
-            hits = hitmap.get(unit->GetGUID().asGUID());
-            hitmap.set(unit->GetGUID().asGUID(), hits + 1);
+            hits = hitmap.get(unit->GetGUID().asGUID().GetRawValue());
+            hitmap.set(unit->GetGUID().asGUID().GetRawValue(), hits + 1);
         }
 
         if(maxHits == 0 || hits < maxHits)
@@ -1156,7 +1156,7 @@ TSNumber<uint32> TSWorldObject::CastCustomSpell(
     if (castItem)
         args.SetCastItem(castItem);
     if (originalCaster)
-        args.SetOriginalCaster(ObjectGuid(originalCaster));
+        args.SetOriginalCaster(TSGUID(originalCaster).asGUID());
     return obj->CastSpell(target, spell, args);
 }
 
@@ -1188,7 +1188,7 @@ TSNumber<uint32> TSWorldObject::CastCustomSpell(
     if (castItem)
         args.SetCastItem(castItem);
     if (originalCaster)
-        args.SetOriginalCaster(ObjectGuid(originalCaster));
+        args.SetOriginalCaster(TSGUID(originalCaster).asGUID());
     return obj->CastSpell(target, spell, args);
 }
 

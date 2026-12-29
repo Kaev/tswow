@@ -172,17 +172,17 @@ TSGUIDSet::TSGUIDSet(std::set<ObjectGuid>* set)
 
 bool TSGUIDSet::Contains(uint64 value)
 {
-    return m_set->find(ObjectGuid(value)) == m_set->end();
+    return m_set->find(TSGUID(value).asGUID()) == m_set->end();
 }
 
 void TSGUIDSet::Add(uint64 value)
 {
-    m_set->insert(ObjectGuid(value));
+    m_set->insert(TSGUID(value).asGUID());
 }
 
 void TSGUIDSet::Remove(uint64 value)
 {
-    m_set->erase(ObjectGuid(value));
+    m_set->erase(TSGUID(value).asGUID());
 }
 
 TSBossInfo::TSBossInfo(BossInfo* info)

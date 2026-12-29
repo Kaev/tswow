@@ -350,7 +350,7 @@ void TSBattlegroundScore::ModCustomAttr(std::string const& key, int32 mod)
 
 uint64 TSBattlegroundScore::GetPlayerGUID() const
 {
-    return m_score->PlayerGuid;
+    return m_score->PlayerGuid.GetRawValue();
 }
 
 TSNumber<uint8> TSBattlegroundScore::GetArenaTeamID() const
@@ -512,7 +512,7 @@ TSNumber<uint32> TSBattleground::GetEndTime()
 #ifdef CATA
     return bg->GetRemainingTime();
 #else
-    return bg->GetEndTime();
+    return bg->GetRemainingTime();
 #endif
 }
 
@@ -652,7 +652,7 @@ TSArray<TSBattlegroundPlayer> TSBattleground::GetBGPlayers()
 
 TSBattlegroundScore TSBattleground::GetScore(TSGUID guid)
 {
-    auto itr = bg->PlayerScores.find(guid.GetCounter());
+    auto itr = bg->PlayerScores.find(guid.asGUID());
     if (itr != bg->PlayerScores.end())
     {
         return TSBattlegroundScore(itr->second);
@@ -677,7 +677,7 @@ TSBattlegroundPlayer TSBattleground::GetBGPlayer(TSGUID guid)
 {
     for (auto& player : bg->GetPlayers())
     {
-        if (player.first.GetRawValue() == guid.asGUID())
+        if (player.first == guid.asGUID())
         {
             return TSBattlegroundPlayer(
                   *this
@@ -910,12 +910,12 @@ void TSBattleground::SetStartDelayTime(int32 time)
 
 void TSBattleground::SetStartTime(uint32 time)
 {
-    bg->SetStartTime(time);
+    bg->SetElapsedTime(time);
 }
 
 TSNumber<uint32> TSBattleground::GetStartTime()
 {
-    return bg->GetStartTime();
+    return bg->GetElapsedTime();
 }
 bool TSBattleground::RemoveCreature(uint32 type)
 {

@@ -29,6 +29,7 @@
 #include "Object.h"
 #include "Unit.h"
 #include "Chat.h"
+#include "ChatPackets.h"
 #include "Unit.h"
 #include "SpellMgr.h"
 #include "SpellInfo.h"
@@ -1799,12 +1800,11 @@ void TSUnit::SendChatMessageToPlayer(uint8 type,uint32 lang, std::string const& 
 {
     auto target = _target.player;
 
-    WorldPacket data;
 #if TRINITY
-    ChatHandler::BuildChatPacket(data, ChatMsg(type), Language(lang), unit, target, msg);
-    //ChatHandler::BuildChatPacket(data, ChatMsg(type), Language(lang), unit, target, msg);
+    WorldPackets::Chat::Chat packet;
+    packet.Initialize(ChatMsg(type), Language(lang), unit, target, msg);
+    target->SendDirectMessage(packet.Write());
 #endif
-    target->GetSession()->SendPacket(&data);
 }
 
 /**

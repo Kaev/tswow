@@ -69,7 +69,7 @@ bool TSQuest::log()
 bool TSQuest::HasFlag(uint32 flag)
 {
 #if defined TRINITY
-    return quest->HasFlag(flag);
+    return quest->HasFlag(static_cast<QuestFlags>(flag));
 #else
     return quest->HasQuestFlag((QuestFlags)flag);
 #endif
@@ -180,7 +180,7 @@ TSNumber<uint32> TSQuest::GetFlags()
  */
 TSNumber<uint32> TSQuest::GetType()
 {
-    return quest->GetType();
+    return quest->GetQuestType();
 }
 
 /*int TSQuest::GetMaxLevel(lua_State* L, Quest* quest)

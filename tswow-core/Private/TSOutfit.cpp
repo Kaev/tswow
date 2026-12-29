@@ -98,7 +98,7 @@ TSOutfit & TSOutfit::SetGuild(TSNumber<uint32> guild)
 
 TSOutfit & TSOutfit::SetGuild(TSGUID guild)
 {
-    m_outfit->guild = guild.asGUID();
+    m_outfit->guild = guild.asGUID().GetRawValue();
     return *this;
 }
 TSGUID TSOutfit::GetGuildGUID()
