@@ -376,7 +376,7 @@ TSNumber<uint32> TSItem::GetEnchantmentID(uint32 enchant_slot)
  */
 TSNumber<uint32> TSItem::GetSpellID(uint32 index)
 {
-    return item->GetTemplate()->Spells[index].SpellId;
+    return item->GetTemplate()->Effects[index].SpellID;
 }
 
 /**
@@ -387,7 +387,7 @@ TSNumber<uint32> TSItem::GetSpellID(uint32 index)
  */
 TSNumber<uint32> TSItem::GetSpellTrigger(uint32 index)
 {
-    return item->GetTemplate()->Spells[index].SpellTrigger;
+    return item->GetTemplate()->Effects[index].TriggerType;
 }
 
 /**

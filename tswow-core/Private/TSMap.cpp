@@ -162,7 +162,7 @@ TSNumber<float> TSMap::GetHeight(float x,float y,uint32 phasemask)
 TSNumber<int32> TSMap::GetDifficulty()
 {
 #ifndef CLASSIC
-    return map->GetDifficulty();
+    return map->GetDifficultyID();
 #else
     return (Difficulty)0;
 #endif

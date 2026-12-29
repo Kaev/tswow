@@ -8,6 +8,7 @@ class TC_GAME_API TSGUID
 {
 public:
     explicit TSGUID(uint64 guid);
+    explicit TSGUID(ObjectGuid const& guid);
     TSGUID();
     TSNumber<uint32> GetCounter() const;
     TSNumber<uint32> GetType() const;

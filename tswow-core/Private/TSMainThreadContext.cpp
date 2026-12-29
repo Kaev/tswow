@@ -23,7 +23,7 @@ TSArray<TSPlayer> TSMainThreadContext::GetAllPlayers()
 
 TSPlayer TSMainThreadContext::GetPlayer(uint64_t guid)
 {
-    return TSPlayer(ObjectAccessor::FindPlayer(ObjectGuid(guid)));
+    return TSPlayer(ObjectAccessor::FindPlayer(TSGUID(guid).asGUID()));
 }
 
 TSPlayer TSMainThreadContext::GetPlayer(std::string const& name)
@@ -38,7 +38,7 @@ TSMap TSMainThreadContext::GetMap(uint32_t mapId, uint32_t instanceId)
 
 void TSMainThreadContext::SendMail(uint8 senderType, uint64 from, uint64 to, std::string const& subject, std::string const& body, uint32 money, uint32 cod, uint32 delay, TSArray<TSItem> items)
 {
-    auto player = ObjectAccessor::FindPlayer(ObjectGuid(to));
+    auto player = ObjectAccessor::FindPlayer(TSGUID(to).asGUID());
     MailSender sender(MailMessageType(senderType), from);
     MailDraft draft(subject, body);
     draft.AddMoney(money);
@@ -53,7 +53,7 @@ void TSMainThreadContext::SendMail(uint8 senderType, uint64 from, uint64 to, std
     }
 
 #if TRINITY
-    draft.SendMailTo(trans, MailReceiver(player, ObjectGuid(to)), sender, MAIL_CHECK_MASK_NONE, delay);
+    draft.SendMailTo(trans, MailReceiver(player, TSGUID(to).GetCounter()), sender, MAIL_CHECK_MASK_NONE, delay);
 #endif
     CharacterDatabase.CommitTransaction(trans);
 }

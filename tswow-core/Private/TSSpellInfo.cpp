@@ -61,7 +61,7 @@ TSNumber<uint32> TSSpellInfo::GetActiveIconID()
 
 TSNumber<uint32> TSSpellInfo::GetAreaGroupID()
 {
-    return info->AreaGroupId;
+    return info->RequiredAreasID;
 }
 
 TSNumber<uint32> TSSpellInfo::GetAttributes()
@@ -126,7 +126,7 @@ TSNumber<uint32> TSSpellInfo::GetCasterAuraState()
 
 TSNumber<uint32> TSSpellInfo::GetCasterAuraStateNot()
 {
-    return info->CasterAuraStateNot;
+    return info->ExcludeCasterAuraState;
 }
 
 TSNumber<uint32> TSSpellInfo::GetCategoryRecoveryTime()
@@ -343,7 +343,7 @@ TSNumber<uint32> TSSpellInfo::GetTargetAuraState()
 
 TSNumber<uint32> TSSpellInfo::GetTargetAuraStateNot()
 {
-    return info->TargetAuraStateNot;
+    return info->ExcludeTargetAuraState;
 }
 
 TSNumber<uint32> TSSpellInfo::GetTargetCreatureType()
@@ -423,16 +423,16 @@ TSNumber<float> TSSpellEffectInfo::GetPointsPerComboPoint()
 
 TSNumber<float> TSSpellEffectInfo::GetValueMultiplier()
 {
-    return m_info->ValueMultiplier;
+    return m_info->Amplitude;
 }
 
 TSNumber<float> TSSpellEffectInfo::GetDamageMultiplier()
 {
-    return m_info->DamageMultiplier;
+    return m_info->ChainAmplitude;
 }
 TSNumber<float> TSSpellEffectInfo::GetBonusMultiplier()
 {
-    return m_info->BonusMultiplier;
+    return m_info->BonusCoefficient;
 }
 TSNumber<int32> TSSpellEffectInfo::GetMiscValue()
 {
@@ -448,7 +448,7 @@ TSNumber<uint32> TSSpellEffectInfo::GetMechanic()
 }
 TSNumber<uint32> TSSpellEffectInfo::GetChainTarget()
 {
-    return m_info->ChainTarget;
+    return m_info->ChainTargets;
 }
 TSNumber<uint32> TSSpellEffectInfo::GetItemType()
 {

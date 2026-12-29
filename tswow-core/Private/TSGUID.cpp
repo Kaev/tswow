@@ -10,6 +10,10 @@ TSGUID::TSGUID(uint64 guid)
     : m_guid(guid)
 {}
 
+TSGUID::TSGUID(ObjectGuid const& guid)
+    : m_guid(guid.GetRawValue())
+{}
+
 TSNumber<uint32> TSGUID::GetCounter() const
 {
     return asGUID().GetCounter();
@@ -37,7 +41,9 @@ bool TSGUID::operator!=(TSGUID const& oth) const
 
 ObjectGuid TSGUID::asGUID() const
 {
-    return ObjectGuid(m_guid);
+    ObjectGuid guid;
+    guid.SetRawValue(m_guid);
+    return guid;
 }
 
 bool TSGUID::IsEmpty()             const { return asGUID().IsEmpty(); }
@@ -61,14 +67,16 @@ bool TSGUID::IsGroup()             const { return asGUID().IsGroup(); }
 
 TSGUID CreateGUID(TSNumber<uint32> high, TSNumber<uint32> entry)
 {
-    ObjectGuid guid(static_cast<HighGuid>(high), static_cast<ObjectGuid::LowType>(entry));
-    return TSGUID(guid.GetRawValue());
+    uint64 counter = static_cast<ObjectGuid::LowType>(entry);
+    uint64 raw = counter ? counter | (uint64(static_cast<HighGuid>(high)) << 48) : 0;
+    return TSGUID(raw);
 }
 
 TSGUID CreateGUID(TSNumber<uint32> high, TSNumber<uint32> entry, TSNumber<uint32> counter)
 {
-    ObjectGuid guid(static_cast<HighGuid>(high), static_cast<uint32>(entry), static_cast<ObjectGuid::LowType>(counter));
-    return TSGUID(guid.GetRawValue());
+    uint64 c = static_cast<ObjectGuid::LowType>(counter);
+    uint64 raw = c ? c | (uint64(static_cast<uint32>(entry)) << 24) | (uint64(static_cast<HighGuid>(high)) << 48) : 0;
+    return TSGUID(raw);
 }
 
 TSGUID EmptyGUID()

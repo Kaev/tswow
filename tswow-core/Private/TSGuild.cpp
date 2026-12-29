@@ -57,7 +57,7 @@ TSArray<TSPlayer> TSGuild::GetMembers()
 TSNumber<uint32> TSGuild::GetMemberCount()
 {
 #if defined TRINITY
-    return guild->GetMemberCount();
+    return guild->GetMembersCount();
 #else
     return guild->GetMemberSize();
 #endif
@@ -142,7 +142,7 @@ void TSGuild::SetLeader(TSPlayer _player)
     auto player = _player.player;
 
 #if defined TRINITY
-    guild->HandleSetLeader(player->GetSession(), player->GetName());
+    guild->HandleSetNewGuildMaster(player->GetSession(), player->GetName());
 #else
     guild->SetLeader(player->TS_GET_GUID());
 #endif
@@ -292,6 +292,6 @@ TSGuild GetGuildByName(std::string const& name)
 
 TSGuild GetGuildByLeader(uint64 owner)
 {
-    return TSGuild(sGuildMgr->GetGuildByLeader(ObjectGuid(owner)));
+    return TSGuild(sGuildMgr->GetGuildByLeader(TSGUID(owner).asGUID()));
 }
 

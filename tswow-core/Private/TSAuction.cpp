@@ -115,14 +115,14 @@ TSNumber<uint32> TSAuctionEntry::GetFlags()
 
 void TSAuctionEntry::SetOwnerID(uint64 ownerId)
 {
-    entry->owner = ObjectGuid(ownerId);
+    entry->owner = TSGUID(ownerId).GetCounter();
 }
 
 
 void TSAuctionEntry::SetItemID(uint64 itemId)
 {
 #if TRINITY
-    entry->itemGUIDLow = ObjectGuid(itemId);
+    entry->itemGUIDLow = TSGUID(itemId).GetCounter();
 #endif
 }
 
@@ -155,7 +155,7 @@ void TSAuctionEntry::SetBuyout(uint32 buyout)
 
 void TSAuctionEntry::SetBidder(uint64 bidder)
 {
-    entry->bidder = ObjectGuid(bidder);
+    entry->bidder = TSGUID(bidder).GetCounter();
 }
 
 void TSAuctionEntry::SetDeposit(uint32 deposit)

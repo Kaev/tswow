@@ -426,7 +426,8 @@ TSUnit TSObject::GetEffectiveOwner()
     // todo: it should be more performant to access directly,
     // but this is what the internal functions seem to do.
 
-    while (ObjectGuid guid = cur->unit->GetCharmerOrOwnerGUID())
+    ObjectGuid guid;
+    while (!(guid = cur->unit->GetCharmerOrOwnerGUID()).IsEmpty())
     {
         cur->unit->GetCharmerOrOwner();
         if(!guids.insert(guid).second)

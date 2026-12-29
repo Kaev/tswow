@@ -73,14 +73,14 @@ void TSItemTemplate::SetQuality(uint32 value) {
     info->Quality = value;
     info->m_isDirty = true;
 };
-TSNumber<uint32> TSItemTemplate::GetFlags() { return info->Flags; };
+TSNumber<uint32> TSItemTemplate::GetFlags() { return info->Flags[0]; };
 void TSItemTemplate::SetFlags(uint32 value) {
-    info->Flags = value;
+    info->Flags[0] = value;
     info->m_isDirty = true;
 };
-TSNumber<uint32> TSItemTemplate::GetFlags2() { return info->Flags2; };
+TSNumber<uint32> TSItemTemplate::GetFlags2() { return info->Flags[1]; };
 void TSItemTemplate::SetFlags2(uint32 value) {
-    info->Flags2 = value;
+    info->Flags[1] = value;
     info->m_isDirty = true;
 };
 TSNumber<uint32> TSItemTemplate::GetBuyCount() { return info->BuyCount; };
@@ -443,46 +443,46 @@ void TSItemTemplate::SetDamageTypeB(uint32 value) {
     info->Damage[1].DamageType = value;
     info->m_isDirty = true;
 }
-TSNumber<uint32> TSItemTemplate::GetSpellCategory(uint32 index) { return info->Spells[index].SpellCategory; }
+TSNumber<uint32> TSItemTemplate::GetSpellCategory(uint32 index) { return info->Effects[index].SpellCategoryID; }
 void TSItemTemplate::SetSpellCategory(uint32 index, uint32 value) {
-    info->Spells[index].SpellCategory = value;
+    info->Effects[index].SpellCategoryID = value;
     info->m_isDirty = true;
 }
-TSNumber<uint32> TSItemTemplate::GetSpellCategoryCooldown(uint32 index) { return info->Spells[index].SpellCategoryCooldown; }
+TSNumber<uint32> TSItemTemplate::GetSpellCategoryCooldown(uint32 index) { return info->Effects[index].CategoryCoolDownMSec; }
 void TSItemTemplate::SetSpellCategoryCooldown(uint32 index, uint32 value) {
-    info->Spells[index].SpellCategoryCooldown = value;
+    info->Effects[index].CategoryCoolDownMSec = value;
     info->m_isDirty = true;
 }
-TSNumber<uint32> TSItemTemplate::GetSpellCharges(uint32 index) { return info->Spells[index].SpellCharges; }
+TSNumber<uint32> TSItemTemplate::GetSpellCharges(uint32 index) { return info->Effects[index].Charges; }
 void TSItemTemplate::SetSpellCharges(uint32 index, uint32 value) {
-    info->Spells[index].SpellCharges = value;
+    info->Effects[index].Charges = value;
     info->m_isDirty = true;
 }
-TSNumber<uint32> TSItemTemplate::GetSpellCooldown(uint32 index) { return info->Spells[index].SpellCooldown; }
+TSNumber<uint32> TSItemTemplate::GetSpellCooldown(uint32 index) { return info->Effects[index].CoolDownMSec; }
 void TSItemTemplate::SetSpellCooldown(uint32 index, uint32 value) {
-    info->Spells[index].SpellCooldown = value;
+    info->Effects[index].CoolDownMSec = value;
     info->m_isDirty = true;
 }
-TSNumber<uint32> TSItemTemplate::GetSpellID(uint32 index) { return info->Spells[index].SpellId; }
+TSNumber<uint32> TSItemTemplate::GetSpellID(uint32 index) { return info->Effects[index].SpellID; }
 void TSItemTemplate::SetSpellID(uint32 index, uint32 value) {
-    info->Spells[index].SpellId = value;
+    info->Effects[index].SpellID = value;
     info->m_isDirty = true;
 }
-TSNumber<uint32> TSItemTemplate::GetSpellPPMRate(uint32 index) { return info->Spells[index].SpellPPMRate; }
+TSNumber<uint32> TSItemTemplate::GetSpellPPMRate(uint32 index) { return info->Effects[index].SpellPPMRate; }
 void TSItemTemplate::SetSpellPPMRate(uint32 index, uint32 value) {
-    info->Spells[index].SpellPPMRate = value;
+    info->Effects[index].SpellPPMRate = value;
     info->m_isDirty = true;
 }
-TSNumber<uint32> TSItemTemplate::GetSpellTrigger(uint32 index) { return info->Spells[index].SpellTrigger; }
+TSNumber<uint32> TSItemTemplate::GetSpellTrigger(uint32 index) { return info->Effects[index].TriggerType; }
 void TSItemTemplate::SetSpellTrigger(uint32 index, uint32 value) {
-    info->Spells[index].SpellTrigger = value;
+    info->Effects[index].TriggerType = value;
     info->m_isDirty = true;
 }
 
 //extras
 bool TSItemTemplate::IsCurrencyToken() { return info->IsCurrencyToken(); }
 TSNumber<uint32> TSItemTemplate::GetMaxStackSize() {return info->GetMaxStackSize(); };
-TSNumber<float> TSItemTemplate::GetDPS() { return info->getDPS(); };
+TSNumber<float> TSItemTemplate::GetDPS() { return info->GetDPS(); };
 bool TSItemTemplate::CanChangeEquipStateInCombat() { return info->CanChangeEquipStateInCombat(); };
 TSNumber<int32> TSItemTemplate::GetFeralBonus(int32 extraDPS) { return info->getFeralBonus(extraDPS); }
 TSNumber<int32> TSItemTemplate::GetTotalAPBonus() {
@@ -533,8 +533,8 @@ void TSItemTemplate::Save()
     stmt->setString(4, info->Name1);
     stmt->setUInt32(5, info->DisplayInfoID);
     stmt->setUInt32(6, info->Quality);
-    stmt->setUInt32(7, info->Flags);
-    stmt->setUInt32(8, info->Flags2);
+    stmt->setUInt32(7, info->Flags[0]);
+    stmt->setUInt32(8, info->Flags[1]);
     stmt->setUInt32(9, info->BuyCount);
     stmt->setInt32(10, info->BuyPrice);
     stmt->setUInt32(11, info->SellPrice);
@@ -595,13 +595,13 @@ void TSItemTemplate::Save()
 
     for (int i = 0; i < 5; ++i)
     {
-        stmt->setInt32 ( 66 + i * 7, info->Spells[i].SpellId);
-        stmt->setUInt32( 67 + i * 7, info->Spells[i].SpellTrigger);
-        stmt->setInt32 ( 68 + i * 7, info->Spells[i].SpellCharges);
-        stmt->setFloat ( 69 + i * 7, info->Spells[i].SpellPPMRate);
-        stmt->setInt32 ( 70 + i * 7, info->Spells[i].SpellCooldown);
-        stmt->setUInt32( 71 + i * 7, info->Spells[i].SpellCategory);
-        stmt->setInt32 ( 72 + i * 7, info->Spells[i].SpellCategoryCooldown);
+        stmt->setInt32 ( 66 + i * 7, info->Effects[i].SpellID);
+        stmt->setUInt32( 67 + i * 7, info->Effects[i].TriggerType);
+        stmt->setInt32 ( 68 + i * 7, info->Effects[i].Charges);
+        stmt->setFloat ( 69 + i * 7, info->Effects[i].SpellPPMRate);
+        stmt->setInt32 ( 70 + i * 7, info->Effects[i].CoolDownMSec);
+        stmt->setUInt32( 71 + i * 7, info->Effects[i].SpellCategoryID);
+        stmt->setInt32 ( 72 + i * 7, info->Effects[i].CategoryCoolDownMSec);
     }
     stmt->setUInt32(101, info->Bonding);
     stmt->setString(102, info->Description);

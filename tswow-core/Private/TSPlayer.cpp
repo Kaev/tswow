@@ -83,7 +83,7 @@ TSPlayer::TSPlayer() : TSUnit()
  */
 bool TSPlayer::CanTitanGrip()
 {
-    return player->CanTitanGrip();
+    return player->m_canTitanGrip;
 }
 
 /**
@@ -98,7 +98,7 @@ bool TSPlayer::HasTalent(uint32 spellId,uint8 spec)
 #ifdef MANGOS
     uint8 maxSpecs = MAX_TALENT_SPEC_COUNT;
 #else
-    uint8 maxSpecs = MAX_TALENT_SPECS;
+    uint8 maxSpecs = MAX_TALENT_GROUPS;
 #endif
     return player->HasTalent(spellId, spec);
 }
@@ -734,7 +734,7 @@ bool TSPlayer::IsInNoPvPArea()
  */
 TSNumber<uint8> TSPlayer::GetSpecsCount(uint32 entry,uint32 mapid,uint32 zone)
 {
-    return player->GetSpecsCount();
+    return player->GetTalentGroupsCount();
 }
 
 /**
@@ -744,7 +744,7 @@ TSNumber<uint8> TSPlayer::GetSpecsCount(uint32 entry,uint32 mapid,uint32 zone)
  */
 TSNumber<uint32> TSPlayer::GetActiveSpec()
 {
-    return player->GetActiveSpec();
+    return player->GetActiveTalentGroup();
 }
 #endif
 
@@ -1055,7 +1055,7 @@ TSNumber<int32> TSPlayer::GetDifficulty(bool isRaid)
 #elif defined(CLASSIC)
     return (Difficulty)0;
 #else
-    return player->GetDifficulty(isRaid);
+    return isRaid ? player->GetRaidDifficultyID() : player->GetDungeonDifficultyID();
 #endif
 }
 
@@ -1066,7 +1066,7 @@ TSNumber<int32> TSPlayer::GetDifficulty(bool isRaid)
  */
 TSNumber<uint32> TSPlayer::GetGuildRank()
 {
-    return player->GetRank();
+    return player->GetGuildRank();
 }
 
 /**
@@ -1627,7 +1627,7 @@ void TSPlayer::SetGuildRank(uint8 rank)
 {
 
 
-    player->SetRank(rank);
+    player->SetGuildRank(rank);
 }
 
 /**
@@ -2446,7 +2446,7 @@ TSNumber<uint32> TSPlayer::ResetTalentsCost()
     return player->GetNextResetTalentsCost();
 #else
 #ifdef TRINITY
-    return player->ResetTalentsCost();
+    return player->GetNextResetTalentsCost();
 #else
     return player->resetTalentsCost();
 #endif
@@ -3329,11 +3329,11 @@ WorldPacket data(SMSG_MESSAGECHAT, 100);
     data << uint8(channel);
     data << int32(LANG_ADDON);
 #if TRINITY
-    data << uint64(player->TS_GET_GUID());
+    data << player->TS_GET_GUID().GetRawValue();
 #endif
     data << uint32(0);
 #if TRINITY
-    data << uint64(receiver->TS_GET_GUID());
+    data << receiver->TS_GET_GUID().GetRawValue();
 #endif
     data << uint32(fullmsg.length() + 1);
     data << fullmsg;
@@ -3897,7 +3897,7 @@ void TSPlayer::LearnClassSpells(bool trainer, bool quests, bool limitQuestsByLev
     {
         for (auto const& [id, quest] : sObjectMgr->GetQuestTemplates())
         {
-            if (quest->GetRequiredClasses() && player->SatisfyQuestClass(quest.get(), false))
+            if (quest->GetAllowableClasses() && player->SatisfyQuestClass(quest.get(), false))
             {
                 if (limitQuestsByLevel && ! player->SatisfyQuestLevel(quest.get(), false)) {
                     continue;
@@ -4131,7 +4131,7 @@ TSUnit TSPlayer::GetGlobalSelection()
 
 TSNumber<uint32> TSPlayer::GetQuestRewardTempTalentPoints()
 {
-    return player->m_questRewardTalentCount;
+    return player->GetQuestRewardedTalentCount();
 }
 
 TSNumber<uint32> TSPlayer::GetQuestRewardPermTalentPoints()

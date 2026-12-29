@@ -53,12 +53,12 @@ void TSLoot::AddItem(uint32 id, uint8 minCount, uint8 maxCount, uint16 lootmode,
 
 void TSLoot::AddLooter(uint64 looter)
 {
-    loot->AddLooter(ObjectGuid(looter));
+    loot->AddLooter(TSGUID(looter).asGUID());
 }
 
 void TSLoot::RemoveLooter(uint64 looter)
 {
-    loot->RemoveLooter(ObjectGuid(looter));
+    loot->RemoveLooter(TSGUID(looter).asGUID());
 }
 
 void TSLoot::SetMoney(uint32 money)
@@ -103,7 +103,7 @@ TSNumber<uint32> TSLootItem::GetItemID()
 
 TSNumber<uint32> TSLootItem::GetRandomSuffix()
 {
-    return item->randomSuffix;
+    return item->randomPropertySeed;
 }
 
 TSNumber<int32> TSLootItem::GetRandomPropertyID()
@@ -123,7 +123,7 @@ void TSLootItem::SetItemID(uint32 id)
 
 void TSLootItem::SetRandomSuffix(uint32 randomSuffix)
 {
-    item->randomSuffix = randomSuffix;
+    item->randomPropertySeed = randomSuffix;
 }
 
 void TSLootItem::SetRandomPropertyID(int32 randomPropertyId)

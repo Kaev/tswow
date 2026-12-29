@@ -248,7 +248,7 @@ bool TSSpell::IsTriggeredByAura(uint32 aura)
 
 TSNumber<uint32> TSSpell::GetGlyphSlot()
 {
-    return spell->m_glyphIndex;
+    return spell->m_misc.GlyphSlot;
 }
 
 TSNumber<uint32> TSSpell::GetState()

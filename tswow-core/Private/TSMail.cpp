@@ -146,7 +146,7 @@ void TSMail::AddItem(uint32 entry, uint8 count, TSPlayer player)
 {
     auto guid = Item::CreateItem(entry,count,player->player)->GetGUID();
 #if TRINITY
-    mail->AddItem(guid,entry);
+    mail->AddItem(guid.GetCounter(),entry);
 #endif
 }
 
@@ -159,7 +159,7 @@ void TSMail::SetSender(uint8 type, TSGUID guid)
 {
     mail->messageType = type;
 #if TRINITY
-    mail->sender = guid.asGUID();
+    mail->sender = guid.GetCounter();
 #endif
 }
 
@@ -230,12 +230,12 @@ TSArray<TSGUID> TSMailDraft::GetItemKeys()
 
 TSItem TSMailDraft::GetItem(uint64 item)
 {
-    return draft->m_items[ObjectGuid(item)];
+    return draft->m_items[TSGUID(item).GetCounter()];
 }
 
 TSItem TSMailDraft::GetItem(TSGUID item)
 {
-    return draft->m_items[item.asGUID()];
+    return draft->m_items[item.GetCounter()];
 }
 
 void TSMailDraft::SetTemplateID(uint16 id)
